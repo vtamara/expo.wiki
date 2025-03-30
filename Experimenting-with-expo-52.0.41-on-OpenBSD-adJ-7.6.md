@@ -1,4 +1,7 @@
+
 Following https://docs.expo.dev/tutorial/create-your-first-app/ worked out of the box for a web app:
+
+# 1. Ejemplo mínimo en web opera
 
 ```sh
 % npx create-expo-app@latest  tut1
@@ -64,4 +67,13 @@ Trying a to open on android produces:
 Error: spawn adb ENOENT
 ```
  % doas pkg_add adb
-No opera conectar con USB un android con "Develop usb" activado y ejecutar `adb devices` ni `doas adb devices`
+No opera conectar con USB un android A01 con micro-USB con "Develop usb" activado y ejecutar `adb devices` ni `doas adb devices`
+
+# 2. Operando en android
+
+Si funcionó instalar en el Android desde Play Store la aplicación Expo Go y con QR scanner escanear el código producido con
+`npx expo start`
+En esta agitando el celular aparece el menú de Expo Go que premite vovler a cargar, medir desempeño, inspector de elmntos y depuradoor JS.
+
+
+npm run reset-project
