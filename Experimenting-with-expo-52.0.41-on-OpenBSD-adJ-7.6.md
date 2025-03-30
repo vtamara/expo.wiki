@@ -1,0 +1,60 @@
+Following https://docs.expo.dev/tutorial/create-your-first-app/ worked out of the box for a web app:
+
+```sh
+% npx create-expo-app@latest  tut1
+% cd tut1
+% npm run web
+                                                                                                                                                                
+> tut1@1.0.0 web                                                                                                                                                
+> expo start --web                                                                                                                                              
+                                                                                                                                                                
+Starting project at /home/vtamara/comp/expo/tut1                                                                                                                
+Starting Metro Bundler                                                                                                                                          
+▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄                                                                                                                                     
+█ ▄▄▄▄▄ █   █▄▀▀▄▀█ ▄▄▄▄▄ █                                                                                                                                     
+█ █   █ █ ▀▄ █▀█▀▄█ █   █ █                                                                                                                                     
+█ █▄▄▄█ █▀██▀▀█▀▄██ █▄▄▄█ █                                                                                                                                     
+█▄▄▄▄▄▄▄█▄▀▄█ █▄█▄█▄▄▄▄▄▄▄█                                                                                                                                     
+█ ▄▀▀ ▄▄██▀▀▄▀█▄ ███ ▀▄▄ ▄█                                                                                                                                     
+██▄█ ▄ ▄  █▀ ▄██  ▀ █▄  ▀██                                                                                                                                     
+█ ▀▄▀ ▀▄▄▀▀▄█▄▀▄▀▄▀▄▀▀▄ ▀██                                                                                                                                     
+███▀█ █▄█▄ ██▀██▄▄▄█▄▀ ▀███                                                                                                                                     
+█▄▄▄▄█▄▄▄   ▄▀█▄▄ ▄▄▄ ▀ ▄▄█                                                                                                                                     
+█ ▄▄▄▄▄ █▀▄█ ▄██▀ █▄█ ▀▀█▀█                                                                                                                                     
+█ █   █ █▄▄ █▄▀▄█▄▄ ▄▄▀   █                                                                                                                                     
+█ █▄▄▄█ █▀ ▄█▀█▀▄██▄▀█▀▀ ██                                                                                                                                     
+█▄▄▄▄▄▄▄█▄▄▄▄▄▄▄████▄▄▄▄▄▄█
+
+› Metro waiting on exp://192.168.0.38:8081
+› Scan the QR code above with Expo Go (Android) or the Camera app (iOS)
+
+› Web is waiting on http://localhost:8081
+
+› Using Expo Go
+› Press s │ switch to development build
+
+› Press a │ open Android
+› Press w │ open web                                                                                                                                            
+                                                                                                                                                                
+› Press j │ open debugger                                                                                                                                       
+› Press r │ reload app                                                                                                                                          
+› Press m │ toggle menu                                                                                                                                         
+› shift+m │ more tools                                                                                                                                          
+› Press o │ open project code in your editor                                                                                                                    
+                                                                                                                                                                
+› Press ? │ show all commands                                                                                                                                   
+                                        
+Logs for your project will appear below. Press Ctrl+C to exit.
+λ Bundled 2000ms node_modules/expo-router/node/render.js (798 modules)
+Web node_modules/expo-router/entry.js ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 95.2% (890/912) 
+Web Bundled 3314ms node_modules/expo-router/entry.js (923 modules)
+Web Bundled 495ms node_modules/expo-router/entry.js (889 modules)
+ LOG  [web] Logs will appear in the browser console
+```
+
+And then it opened a new tab in chromium with http://localhost:8081/ and the application running:
+![image](https://github.com/user-attachments/assets/8db71605-ca9a-400d-9752-f6891f3fab40)
+
+I did changes at `app/(tabs)/index.tsx`, but to see the changes it didn't work r in the server, neither switching to development build, neither w to open in a new tab,  I had to stop and start again.
+
+```
