@@ -57,4 +57,11 @@ And then it opened a new tab in chromium with http://localhost:8081/ and the app
 
 I did changes at `app/(tabs)/index.tsx`, but to see the changes it didn't work r in the server, neither switching to development build, neither w to open in a new tab,  I had to stop and start again.
 
+Trying a to open on android produces:
+
 ```
+› Opening on Android...
+Error: spawn adb ENOENT
+```
+ % doas pkg_add adb
+No opera conectar con USB un android con "Develop usb" activado y ejecutar `adb devices` ni `doas adb devices`
