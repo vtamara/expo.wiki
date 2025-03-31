@@ -77,3 +77,4 @@ En esta agitando el celular aparece el menú de Expo Go que premite vovler a car
 
 
 npm run reset-project
+
