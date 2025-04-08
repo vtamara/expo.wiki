@@ -1,7 +1,16 @@
 
 Following https://docs.expo.dev/tutorial/create-your-first-app/ worked out of the box for a web app:
 
-# 1. Ejemplo mínimo en web opera
+Puede operar en varios modos
+
+1. Local development of prototypes (no custom native code) and testin in android or iOS with expo-go.
+2. Development build con EAS cloud para compilar
+3. Development build with local building, requires the tools for Android or iOS.
+
+
+# 1. Desarrollo con expo-go
+
+# 1.1. Ejemplo mínimo en web opera
 
 ```sh
 % npx create-expo-app@latest  tut1
@@ -69,7 +78,7 @@ Error: spawn adb ENOENT
  % doas pkg_add adb
 No opera conectar con USB un android A01 con micro-USB con "Develop usb" activado y ejecutar `adb devices` ni `doas adb devices`
 
-# 2. Operando en android
+# 1.2. Operando en android
 
 Si funcionó instalar en el Android desde Play Store la aplicación Expo Go y con QR scanner escanear el código producido con
 `npx expo start`
@@ -80,9 +89,7 @@ En esta agitando el celular aparece el menú de Expo Go que premite vovler a car
 
 Todos los pasos del tutorial funcionarion, excepto el último porque no pudimos ver la barra de estado en android, ni diferencia en el icono del splash screen en android (aunque si el favicon en web), aunque en se supone que es cambia solo con un distribution internal build o un production build.
 
-
-
-# 3. Create an internal distribution build
+# 2. Development build con EAS cloud para compilar
 
 https://docs.expo.dev/tutorial/eas/internal-distribution-builds/
 
