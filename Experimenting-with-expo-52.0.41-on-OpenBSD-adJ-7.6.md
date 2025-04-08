@@ -93,5 +93,10 @@ Todos los pasos del tutorial funcionarion, excepto el último porque no pudimos 
 
 https://docs.expo.dev/tutorial/eas/internal-distribution-builds/
 
+A un prototipo desarrollado con expo-go se le agrega con:
+
+1. `npx expo install expo-dev-client`
+2. `doas npm install -g eas-cli`
+
 
 
