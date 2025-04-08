@@ -78,7 +78,7 @@ En esta agitando el celular aparece el menú de Expo Go que premite vovler a car
 
 `npm run reset-project` will reset everything to a blank state.
 
-Todos los pasos del tutorial funcionarion, excepto el último porque no pudimos ver la barra de estado, ni diferencia en el icono del splash screen, aunque en se supone que es cambia solo con un distribution internal build o un production build.
+Todos los pasos del tutorial funcionarion, excepto el último porque no pudimos ver la barra de estado en android, ni diferencia en el icono del splash screen en android (aunque si el favicon en web), aunque en se supone que es cambia solo con un distribution internal build o un production build.
 
 
 
