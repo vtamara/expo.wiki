@@ -76,5 +76,10 @@ Si funcionó instalar en el Android desde Play Store la aplicación Expo Go y co
 En esta agitando el celular aparece el menú de Expo Go que premite vovler a cargar, medir desempeño, inspector de elmntos y depuradoor JS.
 
 
-npm run reset-project
+`npm run reset-project` will reset everything to a blank state.
+
+Todos los pasos del tutorial funcionarion, excepto el último porque no pudimos ver la barra de estado, ni diferencia en el icono del splash screen, aunque en se supone que es cambia solo con un distribution internal build o un production build.
+
+
+
 
