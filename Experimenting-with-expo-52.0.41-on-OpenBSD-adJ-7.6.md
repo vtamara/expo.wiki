@@ -82,4 +82,9 @@ Todos los pasos del tutorial funcionarion, excepto el último porque no pudimos 
 
 
 
+# 3. Create an internal distribution build
+
+https://docs.expo.dev/tutorial/eas/internal-distribution-builds/
+
+
 
