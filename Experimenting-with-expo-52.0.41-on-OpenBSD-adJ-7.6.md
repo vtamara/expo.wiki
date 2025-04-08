@@ -98,5 +98,5 @@ A un prototipo desarrollado con expo-go se le agrega con:
 1. `npx expo install expo-dev-client`
 2. `doas npm install -g eas-cli`
 
-
+No es posible usar orbit ni compilarlo porque depende de electron cuyo soporte para OpenBSD (y practicamente todos los BSDs incluido FreeBSD ha sido rechazado, ver https://github.com/electron/electron/issues/36325 y https://github.com/electron/electron/issues/36325#issuecomment-1312683740)
 
