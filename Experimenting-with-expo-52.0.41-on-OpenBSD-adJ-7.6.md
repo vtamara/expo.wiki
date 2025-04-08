@@ -10,7 +10,7 @@ Puede operar en varios modos
 
 # 1. Desarrollo con expo-go
 
-# 1.1. Ejemplo mínimo en web opera
+## 1.1. Ejemplo mínimo en web opera
 
 ```sh
 % npx create-expo-app@latest  tut1
@@ -78,7 +78,7 @@ Error: spawn adb ENOENT
  % doas pkg_add adb
 No opera conectar con USB un android A01 con micro-USB con "Develop usb" activado y ejecutar `adb devices` ni `doas adb devices`
 
-# 1.2. Operando en android
+## 1.2. Operando en android
 
 Si funcionó instalar en el Android desde Play Store la aplicación Expo Go y con QR scanner escanear el código producido con
 `npx expo start`
