@@ -1,11 +1,13 @@
 
 Following https://docs.expo.dev/tutorial/create-your-first-app/ worked out of the box for a web app:
 
-Puede operar en varios modos
+Puede operar en varios modos para desarrollar aplicaciones:
 
 1. Local development of prototypes (no custom native code) and testin in android or iOS with expo-go.
 2. Development build con EAS cloud para compilar
 3. Development build with local building, requires the tools for Android or iOS.
+
+En caso de que la aplicación debe usar código nativo puede usarse Expo Modules API
 
 
 # 1. Desarrollo con expo-go
@@ -99,4 +101,112 @@ A un prototipo desarrollado con expo-go se le agrega con:
 2. `doas npm install -g eas-cli`
 
 No es posible usar orbit ni compilarlo porque depende de electron cuyo soporte para OpenBSD (y practicamente todos los BSDs incluido FreeBSD ha sido rechazado, ver https://github.com/electron/electron/issues/36325 y https://github.com/electron/electron/issues/36325#issuecomment-1312683740)
+
+
+# 3. Aplicación con código nativo
+
+Quisieramos aprovechar esta información proveida por al AI de brave para una aplicación mínima que marque un código USSD:
+```
+Set Up Your Project:
+Create a new Android project in Android Studio.
+Add the necessary permissions to your AndroidManifest.xml file to allow the app to make phone calls:
+<uses-permission android:name="android.permission.CALL_PHONE" />
+Create the Main Activity:
+In your MainActivity.java or MainActivity.kt file, set up a button that, when clicked, dials the USSD code.
+Here is a simple example in Java:
+import android.content.Intent;
+import android.net.Uri;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
+import androidx.appcompat.app.AppCompatActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        Button dialButton = findViewById(R.id.dial_button);
+        dialButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String ussdCode = "*123#"; // Replace with your USSD code
+                Intent intent = new Intent(Intent.ACTION_CALL, Uri.parse("tel:" + ussdCode));
+                startActivity(intent);
+            }
+        });
+    }
+}
+Create the Layout:
+In your activity_main.xml file, add a button:
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <Button
+        android:id="@+id/dial_button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Dial USSD"
+        android:layout_centerInParent="true" />
+</RelativeLayout>
+Request Runtime Permissions:
+Starting from Android 6.0 (API level 23), you need to request the CALL_PHONE permission at runtime:
+import android.Manifest;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
+
+@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_main);
+
+    Button dialButton = findViewById(R.id.dial_button);
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CALL_PHONE) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.CALL_PHONE}, 1);
+        }
+    }
+
+    dialButton.setOnClickListener(new View.OnClickListener() {
+        @Override
+        public void onClick(View v) {
+            String ussdCode = "*123#"; // Replace with your USSD code
+            Intent intent = new Intent(Intent.ACTION_CALL, Uri.parse("tel:" + ussdCode));
+            startActivity(intent);
+        }
+    });
+}
+
+@Override
+public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+    if (requestCode == 1) {
+        if (grantResults.length > 0 && grantResults == PackageManager.PERMISSION_GRANTED) {
+            // Permission granted, proceed with dialing
+        } else {
+            // Permission denied, handle accordingly
+        }
+    }
+}
+```
+
+Siguiendo https://docs.expo.dev/modules/native-module-tutorial/  se inició un módulo con:
+
+```
+npx create-expo-module expo-settings
+cd expo-settings
+```
+
+Para compilar en nube se hizo
+```
+eas init
+```
 
