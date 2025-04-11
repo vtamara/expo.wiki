@@ -209,4 +209,14 @@ Para compilar en nube se hizo
 ```
 eas init
 ```
+Se intentó compilación pero genera error:
+``FAILURE: Build failed with an exception.
+* What went wrong:
+Execution failed for task ':expo-modules-core:compileReleaseKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+```
+
+Es posible que se deba a falta de compilador kotlin en EAS?
+
 
